@@ -18,3 +18,9 @@ cp .env.example .env
 # add your Gemini key to .env
 npm start
 ```
+
+## High-school tutor API
+
+The Al-Capilot site uses `POST /api/chat` with a JSON body containing `message`, plus optional `history`, `grade`, and `state`. The response is `{ "answer": "..." }`. Each message is limited to 3,000 characters, and the in-memory limiter allows 12 requests per client IP per minute.
+
+Set `GEMINI_API_KEY` as a server-side environment secret on Render; never put it in the GitHub Pages HTML. `GEMINI_MODEL` and `CORS_ALLOWED_ORIGINS` can be set as environment variables. Student questions are sent to the configured AI provider, so students should not submit personal or sensitive information. The tutor can make mistakes and does not guarantee answers to every question.

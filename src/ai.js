@@ -6,12 +6,13 @@ if (!apiKey) {
 }
 
 const ai = new GoogleGenAI({ apiKey });
-const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
-async function askGemini(prompt) {
+async function askGemini(prompt, config) {
   const response = await ai.models.generateContent({
     model,
-    contents: prompt
+    contents: prompt,
+    ...(config ? { config } : {})
   });
   const text = response.text?.trim();
   if (!text) {
