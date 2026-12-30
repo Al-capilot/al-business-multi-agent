@@ -12,7 +12,7 @@ const CHAT_MAX_REQUESTS = 12;
 const CHAT_MAX_MESSAGE_LENGTH = 3_000;
 const chatRequestWindows = new Map();
 const allowedOrigins = new Set(
-  (process.env.CORS_ALLOWED_ORIGINS || "https://al-capilot.github.io,https://al-business-multi-agent.onrender.com,http://localhost:3000")
+  (process.env.CORS_ALLOWED_ORIGINS || "https://al-capilot.github.io,https://al-business-backend.onrender.com,http://localhost:3000")
     .split(",").map(origin => origin.trim()).filter(Boolean)
 );
 let lastRateLimitCleanup = 0;
