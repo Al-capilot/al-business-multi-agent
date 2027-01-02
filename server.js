@@ -4,6 +4,7 @@ const cors = require("cors");
 const path = require("path");
 const { runMultiAgentWorkflow } = require("./src/orchestrator");
 const { askGemini, askGeminiWithSearch } = require("./src/ai");
+const { isQuotaError } = require("./src/model-fallback");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -103,6 +104,11 @@ app.post("/api/chat", async (req, res) => {
     res.json({ answer: result.text, sources: result.sources });
   } catch (error) {
     console.error("Tutor request failed:", error.message);
+    if (isQuotaError(error)) {
+      return res.status(503).json({
+        error: "Gemini quota or rate limit was reached for the available Flash models. Check Google AI Studio usage and billing, or try again later."
+      });
+    }
     res.status(502).json({ error: "The AI tutor is temporarily unavailable. Please try again later." });
   }
 });
