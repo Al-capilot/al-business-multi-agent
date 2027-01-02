@@ -7,8 +7,8 @@ if (!apiKey) {
 }
 
 const ai = new GoogleGenAI({ apiKey });
-const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-const fallbackModels = (process.env.GEMINI_FALLBACK_MODELS || "gemini-2.5-flash-lite")
+const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const fallbackModels = (process.env.GEMINI_FALLBACK_MODELS || "gemini-3.6-flash")
   .split(",")
   .map(name => name.trim())
   .filter(Boolean);
